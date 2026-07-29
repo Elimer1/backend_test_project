@@ -3,6 +3,14 @@ import { ObjectId } from "mongodb";
 import { createSoldierBenefit } from "../repositories/soldier_benefits.js";
 
 export async function createSoldierBenefitService(data, id) {
+  const soldierId = id;
+  const soldier = await collection.findOne({ soldierId });
+  if (soldier) {
+    const error = new Error("soldier already exists");
+    error.status = 409;
+    throw error;
+  }
+
   const {
     unit,
     benefitType,
@@ -11,8 +19,7 @@ export async function createSoldierBenefitService(data, id) {
     budgetApproved,
     startDate,
   } = data;
-  const soldierId = ObjectId(id);
-  const soldier = await collection.findOne({ soldierId });
+
   const benefitPeriod = {
     startDate,
     decisionReason,
@@ -20,25 +27,16 @@ export async function createSoldierBenefitService(data, id) {
     benefitType,
     details,
   };
-  let history;
-  if (soldier) {
-    history = { BenefitPeriod: soldier.history.BenefitPeriod };
-    if (!history.BenefitPeriod[history.BenefitPeriod.length - 1].endDate) {
-      const error = new Error("soldier already has active allowance");
-      error.status = 409;
-      throw error;
-    }
-    history.BenefitPeriod.push(benefitPeriod);
-  } else {
-    history = { BenefitPeriod: [benefitPeriod] };
-  }
+
+  const history = { BenefitPeriod: [benefitPeriod] };
 
   const soldierData = {
     soldierId,
     unit,
-    currentBenefittype: benefitType,
+    currentBenefitType: benefitType,
     history,
   };
-  createSoldierBenefit(soldierData);
-  return;
+  const result = await createSoldierBenefit(soldierData, benefitPeriod);
+  console.log({ service: result });
+  return result;
 }
