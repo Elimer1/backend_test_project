@@ -6,4 +6,5 @@ const route = Router();
 
 route.post("/:soldierId/benefits", soldier.createSoldierBenefit);
 
+
 export default route;

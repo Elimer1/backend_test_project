@@ -1,6 +1,9 @@
 import { collection } from "../repositories/soldier_benefits.js";
 import { ObjectId } from "mongodb";
-import { createSoldierBenefit } from "../repositories/soldier_benefits.js";
+import {
+  createSoldierBenefit,
+  getSoldierBenefits,
+} from "../repositories/soldier_benefits.js";
 
 export async function createSoldierBenefitService(data, id) {
   const soldierId = id;
@@ -37,6 +40,16 @@ export async function createSoldierBenefitService(data, id) {
     history,
   };
   const result = await createSoldierBenefit(soldierData, benefitPeriod);
-  console.log({ service: result });
+  return result;
+}
+
+export async function getSoldierBenefitService(soldierId) {
+  const soldier = await collection.findOne({ soldierId });
+  if (!soldier) {
+    const error = new Error("soldier not found");
+    error.status = 404;
+    throw error;
+  }
+  const result = await getSoldierBenefits(soldierId);
   return result;
 }

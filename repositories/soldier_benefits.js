@@ -7,3 +7,8 @@ export async function createSoldierBenefit(soldierData, benefitPeriod) {
   const result = await collection.insertOne(soldierData);
   return benefitPeriod;
 }
+
+export async function getSoldierBenefits(soldierId) {
+  const result = await collection.findOne({ soldierId });
+  return result;
+}
