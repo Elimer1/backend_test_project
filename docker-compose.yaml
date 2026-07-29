@@ -1,0 +1,14 @@
+services:
+  # Node.js application
+  app:
+    build: .
+    ports:
+      - "3003:3003"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    env_file:
+      - .env
+
+volumes:
+  node_modules:
