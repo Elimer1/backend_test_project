@@ -7,4 +7,4 @@ RUN npm install
 
 COPY . .
 
-CMD ["node", "--watch", "server.js"]
+CMD ["node", "--watch", "app.js"]

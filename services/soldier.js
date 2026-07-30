@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import {
   createSoldierBenefit,
   getSoldierBenefits,
+  updateSoldierBenefit,
 } from "../repositories/soldier_benefits.js";
 
 export async function createSoldierBenefitService(data, id) {
@@ -40,7 +41,8 @@ export async function createSoldierBenefitService(data, id) {
     history,
   };
   const result = await createSoldierBenefit(soldierData, benefitPeriod);
-  return result;
+  console.log(benefitPeriod);
+  return benefitPeriod;
 }
 
 export async function getSoldierBenefitService(soldierId) {
@@ -52,4 +54,37 @@ export async function getSoldierBenefitService(soldierId) {
   }
   const result = await getSoldierBenefits(soldierId);
   return result;
+}
+
+export async function updateSoldierBenefitService(soldierData, soldierId) {
+  const soldier = await collection.findOne({ soldierId });
+  if (!soldier) {
+    const error = new Error("soldier to update not found");
+    error.status = 404;
+    throw error;
+  }
+
+  const { benefitType, details, decisionReason, budgetApproved, decisionDate } =
+    soldierData;
+
+  const endDate = new Date().toISOString();
+  const startDate = decisionDate || endDate;
+  const period = {
+    startDate,
+    decisionReason,
+    budgetApproved,
+    benefitType,
+    details,
+  };
+  const benefitPeriods = soldier.history.BenefitPeriod;
+  for (period of benefitPeriods) {
+    if (!period.endDate) {
+      peiod.endDate = endDate;
+      break;
+    }
+  }
+  const dataToUpdate = {
+    currentBenefitType: benefitType,
+    history: soldier.history,
+  };
 }
