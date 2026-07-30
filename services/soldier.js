@@ -69,7 +69,7 @@ export async function updateSoldierBenefitService(soldierData, soldierId) {
 
   const endDate = new Date().toISOString();
   const startDate = decisionDate || endDate;
-  const period = {
+  const newPeriod = {
     startDate,
     decisionReason,
     budgetApproved,
@@ -77,14 +77,19 @@ export async function updateSoldierBenefitService(soldierData, soldierId) {
     details,
   };
   const benefitPeriods = soldier.history.BenefitPeriod;
-  for (period of benefitPeriods) {
+  for (const period of benefitPeriods) {
     if (!period.endDate) {
-      peiod.endDate = endDate;
+      console.log("success");
+      period.endDate = endDate;
       break;
     }
   }
+  soldier.history.BenefitPeriod.push(newPeriod);
   const dataToUpdate = {
     currentBenefitType: benefitType,
     history: soldier.history,
   };
+
+  const result = await updateSoldierBenefit(dataToUpdate, soldierId);
+  return benefitPeriods;
 }

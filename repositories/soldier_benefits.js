@@ -13,10 +13,11 @@ export async function getSoldierBenefits(soldierId) {
   return result;
 }
 
-export async function updateSoldierBenefit(soldierData) {
+export async function updateSoldierBenefit(soldierData, soldierId) {
   const result = await collection.updateOne(
     { soldierId },
     { $set: { ...soldierData } },
   );
+  console.log(result);
   return result;
 }
