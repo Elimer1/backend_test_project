@@ -1,10 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
-const URL = process.env.SUPABASE_URL;
-const KEY = process.env.SUPABASE_KEY;
-export const supabase = createClient(
-  "https://rbpkradvnbnlohjvhapk.supabase.co",
-  "sb_publishable_SDnqkzgFk8BbWS32eHeB1Q_X0DA56E9",
-);
+import { config } from "dotenv";
+
+config();
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_KEY;
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const { data, error } = await supabase.from("budget_allocation").insert({
+  unit: "8200",
+  benefitType: "giftCard",
+  month: "june",
+  allocatedAmount: 10917,
+});
 
 // export async function create() {
 //   await supabase.from("budget_alloca").select({
