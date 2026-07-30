@@ -1,7 +1,7 @@
 import express from "express";
 import soldierRoute from "./routes/soldiers.js";
 import errorHandler from "./errorHandler.js";
-
+import { data } from "./DB/supabase.js";
 const app = express();
 const PORT = process.env.PORT || 3012;
 
